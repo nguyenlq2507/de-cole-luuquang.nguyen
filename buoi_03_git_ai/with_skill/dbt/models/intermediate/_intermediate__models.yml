@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_orders__deduplicated_paid
+    description: "Đơn hàng PAID hợp lệ sau khi khử trùng lặp Last-Write-Wins và tính net_amount_vnd."
+    columns:
+      - name: order_id
+        description: "Khóa đơn hàng duy nhất sau khử trùng lặp."
+        tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Mã sản phẩm liên kết với stg_raw_data__products."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_raw_data__products')
+              field: product_id
+              config:
+                severity: warn
+      - name: order_date
+        description: "Ngày đặt đơn theo UTC+7."
+        tests:
+          - not_null
+      - name: net_amount_vnd
+        description: "Doanh thu thuần của đơn hàng sau chiết khấu (VND)."
+        tests:
+          - not_null

@@ -13,3 +13,8 @@ ENV/
 data/raw/
 *.parquet
 *.tar
+
+
+raw_data/
+output/
+output_with_skill/

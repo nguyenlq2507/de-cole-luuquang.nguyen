@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fct_daily_category_revenue
+    description: "Bảng mart tổng hợp doanh thu thuần theo ngày (UTC+7) và danh mục sản phẩm phục vụ báo cáo quản trị."
+    columns:
+      - name: daily_category_key
+        description: "Khóa tự nhiên xác định theo cặp (order_date, category)."
+        tests:
+          - not_null
+          - unique
+      - name: order_date
+        description: "Ngày đặt đơn theo múi giờ UTC+7 (cột partition)."
+        tests:
+          - not_null
+      - name: category
+        description: "Danh mục sản phẩm đã chuẩn hóa (cột cluster)."
+        tests:
+          - not_null
+      - name: total_paid_orders
+        description: "Tổng số đơn hàng PAID hợp lệ trong ngày thuộc danh mục."
+        tests:
+          - not_null
+      - name: unique_customers
+        description: "Số khách hàng duy nhất có đơn PAID hợp lệ trong ngày thuộc danh mục."
+        tests:
+          - not_null
+      - name: total_units_sold
+        description: "Tổng số lượng sản phẩm bán ra."
+        tests:
+          - not_null
+      - name: gross_revenue_vnd
+        description: "Tổng doanh thu gộp trước chiết khấu (VND)."
+        tests:
+          - not_null
+      - name: total_discount_vnd
+        description: "Tổng giá trị chiết khấu (VND)."
+        tests:
+          - not_null
+      - name: net_revenue_vnd
+        description: "Tổng doanh thu thuần sau chiết khấu (VND)."
+        tests:
+          - not_null
+      - name: avg_order_value_vnd
+        description: "Giá trị đơn hàng trung bình theo doanh thu thuần (AOV - VND)."
+      - name: discount_rate_pct
+        description: "Tỷ lệ chiết khấu bình quân (%)."
